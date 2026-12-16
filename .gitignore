@@ -1,4 +1,17 @@
-.env
+# Python
 venv/
-chroma_db/
+.venv/
 __pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# Generated databases and caches
+chroma_db/
+.pytest_cache/
