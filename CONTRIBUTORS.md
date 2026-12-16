@@ -1,7 +1,5 @@
 # MIZAN AI — Team Contributions
 
-This document records the responsibilities undertaken by each team member during the development of MIZAN AI.
-
 ## 1. Nadine Hassan
 - Knowledge-base ingestion and document processing.
 - PDF parsing and OCR pipeline.
@@ -27,5 +25,3 @@ This document records the responsibilities undertaken by each team member during
 ## Contribution Note
 
 The team collaboratively developed the project in a shared working directory. The GitHub repository was initialized with the completed project in a consolidated commit. Therefore, the Git commit history does not independently represent the original authorship of each component.
-
-The responsibilities above document the team's agreed division of work.
