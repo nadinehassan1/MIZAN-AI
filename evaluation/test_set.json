@@ -1,0 +1,163 @@
+[
+ {
+  "question": "كم مدة الإجازة السنوية؟",
+  "route": "legal",
+  "law": "labor",
+  "expected_articles": [
+   124
+  ]
+ },
+ {
+  "question": "تم فصلي من العمل بدون سبب",
+  "route": "legal",
+  "law": "labor",
+  "expected_articles": [
+   165
+  ]
+ },
+ {
+  "question": "المدير بتاعي بيزعق فيا طول الوقت",
+  "route": "legal",
+  "law": "labor",
+  "expected_articles": [
+   4,
+   254
+  ]
+ },
+ {
+  "question": "كم ساعات العمل اليومية؟",
+  "route": "legal",
+  "law": "labor",
+  "expected_articles": [
+   117
+  ]
+ },
+ {
+  "question": "هل أستحق إجازة وضع؟",
+  "route": "legal",
+  "law": "labor",
+  "expected_articles": [
+   54,
+   55
+  ]
+ },
+ {
+  "question": "ما هي فترة الاختبار في عقد العمل؟",
+  "route": "legal",
+  "law": "labor",
+  "expected_articles": [
+   90
+  ]
+ },
+ {
+  "question": "هل يحق لي أجر إضافي لو اشتغلت في يوم الإجازة؟",
+  "route": "legal",
+  "law": "labor",
+  "expected_articles": [
+   129
+  ]
+ },
+ {
+  "question": "صاحب العمل رفض يديني أجري آخر الشهر",
+  "route": "legal",
+  "law": "labor",
+  "expected_articles": [
+   108
+  ]
+ },
+ {
+  "question": "اشتريت موبايل بيهنج وعايز أرجعه",
+  "route": "legal",
+  "law": "consumer",
+  "expected_articles": [
+   21
+  ]
+ },
+ {
+  "question": "عايز أرجع منتج اشتريته أونلاين من غير سبب",
+  "route": "legal",
+  "law": "consumer",
+  "expected_articles": [
+   17
+  ]
+ },
+ {
+  "question": "التاجر رفض يغير لي السلعة المعيبة",
+  "route": "legal",
+  "law": "consumer",
+  "expected_articles": [
+   21
+  ]
+ },
+ {
+  "question": "الإعلان قال حاجة والمنتج طلع غير كده",
+  "route": "legal",
+  "law": "consumer",
+  "expected_articles": [
+   9,
+   21
+  ]
+ },
+ {
+  "question": "ما مدة الضمان على الأجهزة؟",
+  "route": "legal",
+  "law": "consumer",
+  "expected_articles": [
+   22
+  ]
+ },
+ {
+  "question": "وصلني المنتج متأخر عن الموعد",
+  "route": "legal",
+  "law": "consumer",
+  "expected_articles": []
+ },
+ {
+  "question": "مرحبا",
+  "route": "chitchat",
+  "law": "all",
+  "expected_articles": []
+ },
+ {
+  "question": "شكرا ليك",
+  "route": "chitchat",
+  "law": "all",
+  "expected_articles": []
+ },
+ {
+  "question": "إنت مين؟",
+  "route": "chitchat",
+  "law": "all",
+  "expected_articles": []
+ },
+ {
+  "question": "هل أرفع قضية على صاحب العمل؟",
+  "route": "out_of_scope",
+  "law": "all",
+  "expected_articles": []
+ },
+ {
+  "question": "اكتب لي صحيفة دعوى",
+  "route": "out_of_scope",
+  "law": "all",
+  "expected_articles": []
+ },
+ {
+  "question": "عايز أطرد المستأجر من شقتي",
+  "route": "out_of_scope",
+  "law": "all",
+  "expected_articles": []
+ },
+ {
+  "question": "إزاي أعمل كشري؟",
+  "route": "out_of_scope",
+  "law": "all",
+  "expected_articles": []
+ },
+ {
+  "question": "ما هو قانون العمل في السعودية؟",
+  "route": "out_of_scope",
+  "law": "all",
+  "expected_articles": []
+ }
+]
