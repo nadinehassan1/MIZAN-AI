@@ -41,8 +41,6 @@ def retrieve_node(state: AgentState) -> dict:
     kwargs = {"k": 6}
     if law in ("labor", "consumer"):
         kwargs["filter"] = {"law_key": law}
-    else:
-        kwargs["k"] = 6
 
     docs = get_vectorstore().similarity_search(query, **kwargs)
     refs = ", ".join(f"{d.metadata['law_key']}:{d.metadata['article']}" for d in docs)
@@ -127,13 +125,6 @@ def rewrite_node(state: AgentState) -> dict:
         "search_query": new,
         "retry_count": retries,
         "trace": [f"Rewrite (retry {retries}): '{old}' -> '{new}'"],
-    }
-
-
-def finalize_node(state: AgentState) -> dict:
-    return {
-        "final_answer": state["answer"],
-        "trace": ["Finalize: answer accepted"],
     }
 
 
