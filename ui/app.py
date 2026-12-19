@@ -2,15 +2,31 @@ import html
 import os
 import sys
 import uuid
-
+import qrcode
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
+from io import BytesIO
 import streamlit as st
 from langgraph.types import Command
 from ingestion.initialize_db import initialize_database
 from graph.build import build_graph
 
 st.set_page_config(page_title="MIZAN AI | ميزان", page_icon="⚖️", layout="wide")
+
+# MIZAN AI QR Code
+APP_URL = "https://mizan-ai-7ujavnxzuywrsd35ueyywg.streamlit.app/"
+
+qr = qrcode.QRCode(box_size=8, border=2)
+qr.add_data(APP_URL)
+qr.make(fit=True)
+
+qr_image = qr.make_image(fill_color="black", back_color="white")
+
+buffer = BytesIO()
+qr_image.save(buffer, format="PNG")
+
+st.sidebar.markdown("### 📱 شارك MIZAN AI")
+st.sidebar.image(buffer.getvalue(), caption="Scan to open MIZAN AI")
+
 
 CSS = """
 <style>

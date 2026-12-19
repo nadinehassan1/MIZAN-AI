@@ -6,3 +6,4 @@ langchain-google-genai
 langgraph
 pypdf
 streamlit
+qrcode[pil]
