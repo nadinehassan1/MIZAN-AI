@@ -1,7 +1,12 @@
+
+import os
+from pathlib import Path
+
 from langchain_chroma import Chroma
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
-DB_DIR = "chroma_db"
+BASE_DIR = Path(__file__).resolve().parent.parent
+DB_DIR = str(BASE_DIR / "chroma_db")
 COLLECTION = "egypt_law"
 EMBEDDING_MODEL = "models/gemini-embedding-001"
 

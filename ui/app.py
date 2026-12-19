@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import streamlit as st
 from langgraph.types import Command
-
+from ingestion.initialize_db import initialize_database
 from graph.build import build_graph
 
 st.set_page_config(page_title="MIZAN AI | ميزان", page_icon="⚖️", layout="wide")
@@ -95,13 +95,12 @@ ICONS = {
 
 
 @st.cache_resource
-def get_app():
-    # cached so the checkpointer (the graph's memory) survives Streamlit reruns
+def initialize_app():
+    initialize_database()
     return build_graph()
 
 
-app = get_app()
-
+app = initialize_app()
 for key, default in (("history", []), ("pending", None), ("queued", None)):
     if key not in st.session_state:
         st.session_state[key] = default
