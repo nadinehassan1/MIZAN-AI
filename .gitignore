@@ -8,10 +8,10 @@ __pycache__/
 .env
 .env.*
 !.env.example
+.streamlit/secrets.toml
 
 # macOS
 .DS_Store
 
-# Generated databases and caches
-chroma_db/
+# Caches
 .pytest_cache/

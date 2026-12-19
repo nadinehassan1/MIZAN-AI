@@ -1,7 +1,10 @@
+from pathlib import Path
+
 from langchain_chroma import Chroma
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
-DB_DIR = "chroma_db"
+# absolute path, so the app finds the database whatever folder it is started from
+DB_DIR = str(Path(__file__).resolve().parent.parent / "chroma_db")
 COLLECTION = "egypt_law"
 EMBEDDING_MODEL = "models/gemini-embedding-001"
 

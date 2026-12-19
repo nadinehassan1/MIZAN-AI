@@ -2,7 +2,7 @@ import json
 import os
 
 test_path = os.getenv("TEST_SET", "evaluation/test_set.json")
-results_path = os.getenv("RESULTS", "evaluation/results.json")
+results_path = os.getenv("RESULTS", "evaluation/results_v2.json")
 
 with open(test_path, encoding="utf-8") as f:
     labels = {q["question"]: q["expected_articles"] for q in json.load(f)}
