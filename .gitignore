@@ -13,5 +13,5 @@ __pycache__/
 .DS_Store
 
 # Generated databases and caches
-chroma_db/
+#chroma_db/
 .pytest_cache/
