@@ -12,10 +12,14 @@ import streamlit as st
 from dotenv import load_dotenv
 from langgraph.types import Command
 
-from graph.baseline import run_baseline
 from graph.build import build_graph
 from graph.edges import THRESHOLD
 from ui import theme
+
+try:
+    from graph.baseline import run_baseline
+except ModuleNotFoundError:
+    run_baseline = None   # the comparison switch stays hidden until the baseline is in the project
 
 st.set_page_config(page_title="MIZAN AI | ميزان", page_icon="⚖️", layout="wide")
 
@@ -370,13 +374,14 @@ with st.sidebar:
             f'<div class="qr-img">{qr_svg(APP_URL)}</div></div>',
             unsafe_allow_html=True,
         )
-    st.toggle(
-        "🤖 قارن مع شات بوت عادي",
-        key="compare",
-        disabled=pending is not None,
-        help="يعرض بجانب إجابة ميزان إجابة نظام RAG عادي (بحث واحد ثم إجابة) لنفس السؤال. "
-             "يضاعف عدد طلبات النموذج.",
-    )
+    if run_baseline:
+        st.toggle(
+            "🤖 قارن مع شات بوت عادي",
+            key="compare",
+            disabled=pending is not None,
+            help="يعرض بجانب إجابة ميزان إجابة نظام RAG عادي (بحث واحد ثم إجابة) لنفس السؤال. "
+                 "يضاعف عدد طلبات النموذج.",
+        )
     st.markdown("**جرّب هذه الأسئلة**")
     for s in SAMPLES:
         if st.button(s, use_container_width=True, disabled=pending is not None):
