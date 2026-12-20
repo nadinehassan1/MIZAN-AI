@@ -12,12 +12,11 @@ os.environ.pop("EVAL_THRESHOLD", None)   # the evaluation must use the normal 0.
 
 from langgraph.types import Command
 
+from graph.baseline import run_baseline
 from graph.build import build_graph
 from graph.edges import THRESHOLD
 from graph.llm import as_text, get_llm
 from graph.nodes import format_context
-from ingestion.store import get_vectorstore
-from prompts.generate import GENERATE_PROMPT
 
 TEST_SET = os.getenv("TEST_SET", "evaluation/test_set.json")
 RESULTS = os.getenv("RESULTS", "evaluation/results.json")
@@ -38,7 +37,6 @@ JUDGE_PROMPT = """أنت مدقق حقائق صارم. لديك إجابة من 
 {{"claims": [{{"claim": "نص الادعاء", "supported": true}}]}}"""
 
 llm = get_llm()
-vs = get_vectorstore()
 app = build_graph()
 
 
@@ -65,14 +63,6 @@ def run_agentic(question):
         app.invoke(Command(resume={"decision": "approve", "edit": ""}), config)
     latency = time.time() - t0
     return app.get_state(config).values, latency, paused
-
-
-def run_baseline(question):
-    t0 = time.time()
-    docs = vs.similarity_search(question, k=6)     # no router, no filter, no evaluator
-    prompt = GENERATE_PROMPT.format(context=format_context(docs), question=question)
-    answer = as_text(llm.invoke(prompt)).strip()
-    return docs, answer, time.time() - t0
 
 
 def judge(answer, docs):
