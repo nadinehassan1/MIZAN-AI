@@ -2,6 +2,7 @@ import json
 import re
 from langgraph.types import interrupt
 from graph.llm import get_llm, as_text
+from graph import local_router
 from graph.state import AgentState
 from ingestion.store import get_vectorstore
 from prompts.evaluate import EVALUATE_PROMPT, GIVE_UP_MESSAGE, REWRITE_PROMPT
@@ -20,17 +21,23 @@ LABELS = {
 
 def router_node(state: AgentState) -> dict:
     question = state["question"]
-    reply = as_text(get_llm().invoke(ROUTER_PROMPT.format(question=question)))
-    reply = reply.strip().lower()
 
-    # if the model's answer is unclear, the safe default is out_of_scope
-    label = next((name for name in LABELS if name in reply), "out_of_scope")
+    if local_router.enabled():
+        # PEFT: the LoRA-fine-tuned classifier, running locally
+        label, confidence = local_router.classify(question)
+        source = f"LoRA {confidence:.2f}"
+    else:
+        reply = as_text(get_llm().invoke(ROUTER_PROMPT.format(question=question)))
+        reply = reply.strip().lower()
+        # if the model's answer is unclear, the safe default is out_of_scope
+        label = next((name for name in LABELS if name in reply), "out_of_scope")
+        source = "Gemini"
     route, law_filter = LABELS[label]
 
     return {
         "route": route,
         "law_filter": law_filter,
-        "trace": [f"Router: {label} -> route={route}, law={law_filter}"],
+        "trace": [f"Router ({source}): {label} -> route={route}, law={law_filter}"],
     }
 
 
